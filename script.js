@@ -49,11 +49,19 @@ const exhibitionHalls = [
 
 // Generate exhibition cards
 
+
 function renderExhibits() {
+
     const grid = document.getElementById("exhibit-grid");
 
     grid.innerHTML = exhibitionHalls.map(hall => `
-        <article class="exhibit-card" id="${hall.id}">
+
+        <a
+            class="exhibit-card"
+            id="${hall.id}"
+            href="museum.html?category=${hall.id}"
+        >
+
             <span class="exhibit-number">
                 EXHIBITION / ${hall.number}
             </span>
@@ -63,11 +71,14 @@ function renderExhibits() {
             <p>${hall.description}</p>
 
             <span class="exhibit-status">
-                EXHIBITION IN DEVELOPMENT
+                ENTER EXHIBITION →
             </span>
-        </article>
+
+        </a>
+
     `).join("");
 }
+
 
 // Mobile navigation
 
