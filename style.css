@@ -1,0 +1,384 @@
+
+:root {
+    --navy: #14283F;
+    --dark-navy: #0C1B2A;
+    --gold: #C5A46D;
+    --cream: #F4EFE6;
+    --burgundy: #843D48;
+    --ink: #202020;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--dark-navy);
+    color: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(197, 164, 109, 0.3);
+}
+
+nav {
+    max-width: 1400px;
+    margin: auto;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 85vh;
+    background: radial-gradient(
+        ellipse at top right,
+        #254866,
+        var(--navy) 55%,
+        var(--dark-navy)
+    );
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 8%;
+}
+
+.blueprint-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(197, 164, 109, 0.09) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(197, 164, 109, 0.09) 1px,
+            transparent 1px
+        );
+    background-size: 45px 45px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    animation: fade-in 1s ease-out;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 100px);
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 580px;
+    font-size: 18px;
+    color: #D1D9E0;
+    margin-bottom: 40px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-navy);
+    padding: 17px 30px;
+    font-weight: 700;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    background: var(--cream);
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 25px;
+    right: 6%;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+/* EXHIBITION HALLS */
+
+.exhibits {
+    padding: 100px 8%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.exhibits .eyebrow {
+    color: #765B31;
+}
+
+.exhibits h2,
+.about h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: 20px;
+}
+
+.section-description {
+    max-width: 650px;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+.exhibit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.exhibit-card {
+    position: relative;
+    background: var(--navy);
+    color: var(--cream);
+    padding: 35px;
+    min-height: 280px;
+    border-top: 4px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.exhibit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(20, 40, 63, 0.15);
+}
+
+.exhibit-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.exhibit-card h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.exhibit-card p {
+    color: #C9D4DD;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.exhibit-status {
+    margin-top: auto;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 8%;
+    background: var(--burgundy);
+    color: var(--cream);
+}
+
+.about p:not(.eyebrow) {
+    max-width: 750px;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark-navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 60px 5%;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #B8C2CC;
+    margin-top: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+    .exhibit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--dark-navy);
+        flex-direction: column;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 80vh;
+        padding: 70px 6% 90px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-footer {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .exhibit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exhibits, .about {
+        padding: 65px 6%;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
