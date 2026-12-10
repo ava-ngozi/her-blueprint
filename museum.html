@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Collection | Her Blueprint</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="museum.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                HER<span>BLUEPRINT.</span>
+            </a>
+
+            <a href="index.html">Return Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="museum-banner">
+            <p class="eyebrow">THE PERMANENT COLLECTION</p>
+
+            <h1>The Architects of Innovation.</h1>
+
+            <p>
+                Behind the technologies that define our world
+                are stories waiting to be discovered.
+            </p>
+        </section>
+
+        <section class="collection-container">
+
+            <div class="collection-header">
+                <div>
+                    <p class="eyebrow">EXPLORE THE ARCHIVE</p>
+                    <h2>Meet the Innovators</h2>
+                </div>
+
+                <p id="result-count" aria-live="polite"></p>
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search names, inventions, technologies..."
+                    aria-label="Search the collection"
+                >
+
+                <select id="category-filter" aria-label="Exhibition hall">
+                    <option value="all">All Exhibition Halls</option>
+                    <option value="aerospace">Space & Aerospace</option>
+                    <option value="computing">Computing & Communications</option>
+                    <option value="medicine">Medicine & Biomedical Innovation</option>
+                    <option value="mechanical">Mechanical Inventions</option>
+                    <option value="electronics">Electronics & Optics</option>
+                    <option value="chemistry">Chemistry & Materials</option>
+                </select>
+
+            </div>
+
+            <div id="inventor-grid" class="inventor-grid"></div>
+
+        </section>
+
+    </main>
+
+    <dialog id="profile-modal" aria-labelledby="profile-title">
+
+        <button
+            class="close-modal"
+            id="close-modal"
+            aria-label="Close profile"
+        >
+            ×
+        </button>
+
+        <div id="profile-content"></div>
+
+    </dialog>
+
+    <footer>
+        <p class="footer-logo">HER BLUEPRINT.</p>
+        <p>Preserving history. Inspiring innovation.</p>
+    </footer>
+
+    <script src="inventors.js"></script>
+    <script src="museum.js"></script>
+
+</body>
+</html>
